@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversation History — Live AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#BAC8D5',
+        'on-primary': '#18222B',
+        'primary-container': '#3B4853',
+        'on-primary-container': '#E5F2FF',
+        'secondary': '#C2C7CC',
+        'on-secondary': '#23282D',
+        'secondary-container': '#323940',
+        'on-secondary-container': '#DFE3E9',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#171C20',
+        'on-background': '#E4E7EB',
+        'surface': '#1B2126',
+        'surface-dim': '#14191D',
+        'surface-bright': '#363E46',
+        'surface-container-lowest': '#13171B',
+        'surface-container-low': '#1F262C',
+        'surface-container': '#262E35',
+        'surface-container-high': '#2F3840',
+        'surface-container-highest': '#3A444D',
+        'on-surface': '#E8ECEF',
+        'on-surface-variant': '#A7B0B8',
+        'outline': '#8E969E',
+        'outline-variant': '#434C54',
+        'metallic-rim': '#DCE4EC',
+        'shadow': '#0B0E11',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Fragment Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'orb-pulse': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'orb-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'orb-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    body {
+      background: radial-gradient(circle at 20% 10%, #2B333B 0%, #171C20 55%, #12161A 100%);
+    }
+    .hw-panel {
+      background: linear-gradient(155deg, rgba(47, 56, 64, 0.56) 0%, rgba(23, 28, 32, 0.84) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.22);
+      box-shadow:
+        0 24px 48px -12px rgba(11, 14, 17, 0.85),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px);
+    }
+    .hw-btn-3d-subtle {
+      background: linear-gradient(145deg, rgba(47, 56, 64, 0.55) 0%, rgba(25, 31, 36, 0.78) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.24);
+      box-shadow:
+        0 8px 18px -4px rgba(11, 14, 17, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(11, 14, 17, 0.45);
+      backdrop-filter: blur(12px);
+    }
+    .hw-btn-3d-subtle:active {
+      transform: scale(0.96);
+    }
+    .hw-btn-destructive {
+      background: linear-gradient(145deg, rgba(147, 0, 10, 0.42) 0%, rgba(65, 0, 2, 0.75) 100%);
+      border: 1px solid rgba(255, 180, 171, 0.46);
+      box-shadow:
+        0 8px 20px -4px rgba(11, 14, 17, 0.72),
+        inset 0 1px 1px rgba(255, 218, 214, 0.25);
+      backdrop-filter: blur(12px);
+    }
+    .hw-recessed {
+      background: rgba(19, 23, 27, 0.72);
+      border: 1px solid rgba(220, 228, 236, 0.16);
+      box-shadow:
+        inset 0 2px 6px rgba(11, 14, 17, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .hw-row {
+      background: linear-gradient(145deg, rgba(47, 56, 64, 0.44) 0%, rgba(25, 31, 36, 0.68) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.16);
+      box-shadow: 0 6px 16px -4px rgba(11, 14, 17, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+    }
+    .hw-row:hover {
+      border-color: rgba(220, 228, 236, 0.36);
+    }
+  </style>
+</head>
+<body class="min-h-[884px] text-on-background font-body antialiased flex flex-col items-center justify-center p-gutter-sm sm:p-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <main class="hw-panel w-full max-w-md min-h-[884px] sm:min-h-0 rounded-xl p-page-margin sm:p-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- List View -->
+    <div id="history-list-view" class="flex flex-col gap-gutter-lg flex-1">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="live.html" data-component-id="button-icon-sm" data-component-type="button" data-component-variant="icon" aria-label="Back to Live Assistant" class="hw-btn-3d-subtle w-11 h-11 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">History</h1>
+            <span id="history-count-label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">ARCHIVE // 05</span>
+          </div>
+        </div>
+
+        <a href="settings.html" data-component-id="button-icon-sm" data-component-type="button" data-component-variant="icon" aria-label="Settings" class="hw-btn-3d-subtle w-11 h-11 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md">tune</span>
+        </a>
+      </header>
+
+      <!-- Search Bar -->
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+        <span class="sr-only">Search conversations</span>
+        <div class="hw-recessed flex items-center gap-gutter-sm rounded-full px-gutter-md py-gutter-sm focus-within:ring-1 focus-within:ring-primary">
+          <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant">search</span>
+          <input id="history-search" type="search" placeholder="Search conversations..." class="w-full bg-transparent border-none p-0 text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+        </div>
+      </label>
+
+      <!-- Minimal History List -->
+      <!-- COMPONENT: list-trailing-action -->
+      <ul id="history-list" data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="flex flex-col gap-gutter-sm">
+        <!-- Populated dynamically via JS -->
+      </ul>
+
+      <div id="history-empty" hidden class="hw-recessed rounded-lg p-gutter-lg text-center flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-md text-outline">search_off</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">No matching conversations found.</p>
+      </div>
+    </div>
+
+    <!-- Individual Conversation Detail View -->
+    <div id="history-detail-view" hidden class="flex flex-col gap-gutter-lg flex-1">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="detail-back-btn" data-component-id="button-icon-sm" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to history list" class="hw-btn-3d-subtle w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h2 id="detail-title" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Session Detail</h2>
+            <span id="detail-meta" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline tabular-nums">DEC 25 · 09:14 AM</span>
+          </div>
+        </div>
+      </header>
+
+      <section aria-label="Conversation transcript" class="hw-recessed rounded-lg p-gutter-md flex flex-col gap-gutter-md flex-1">
+        <div id="detail-transcript" class="flex flex-col gap-gutter-md">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <footer class="flex items-center justify-end">
+        <!-- COMPONENT: button-destructive -->
+        <button id="detail-delete-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="hw-btn-destructive w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full text-on-error-container font-headline transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          <span data-design-text-token="label-lg">Delete Conversation</span>
+        </button>
+      </footer>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const sessions = [
+        {
+          id: 's1',
+          title: 'Architecture Review Notes',
+          date: 'DEC 25 · 09:14 AM',
+          lang: 'EN',
+          turns: [
+            { role: 'YOU', text: 'Summarize the architecture notes from this morning.' },
+            { role: 'LIVE AI', text: 'The audio pipeline now routes through a unified low-latency buffer with hardware echo cancellation.' },
+            { role: 'YOU', text: 'What is the target round-trip latency?' },
+            { role: 'LIVE AI', text: 'Under 220 milliseconds across English, Hindi, and Gujarati voice models.' }
+          ]
+        },
+        {
+          id: 's2',
+          title: 'Gujarati Travel Phrases',
+          date: 'DEC 24 · 06:40 PM',
+          lang: 'GU',
+          turns: [
+            { role: 'YOU', text: 'How do I ask for directions to the railway station in Gujarati?' },
+            { role: 'LIVE AI', text: 'You can say: "રેલવે સ્ટેશન કઈ બાજુ છે?" (Relve station kai baju chhe?).' }
+          ]
+        },
+        {
+          id: 's3',
+          title: 'Circuit Board Inspection',
+          date: 'DEC 23 · 02:15 PM',
+          lang: 'EN',
+          turns: [
+            { role: 'YOU', text: 'Check the solder joints near the voltage regulator on this board.' },
+            { role: 'LIVE AI', text: 'Pin 3 shows slight oxidation. Recommend reflowing with flux before powering the rail.' }
+          ]
+        },
+        {
+          id: 's4',
+          title: 'Hindi Document Summary',
+          date: 'DEC 21 · 11:05 AM',
+          lang: 'HI',
+          turns: [
+            { role: 'YOU', text: 'इस अनुबंध के मुख्य बिंदु हिंदी में बताएं।' },
+            { role: 'LIVE AI', text: 'मुख्य शर्तें 30-दिन के नवीनीकरण और मानक गोपनीयता खंड से संबंधित हैं।' }
+          ]
+        },
+        {
+          id: 's5',
+          title: 'Studio Lighting Calibration',
+          date: 'DEC 19 · 04:50 PM',
+          lang: 'EN',
+          turns: [
+            { role: 'YOU', text: 'What color temperature matches brushed aluminum best?' },
+            { role: 'LIVE AI', text: 'Use a 5200K key light at 45 degrees with a soft negative fill on the opposite side.' }
+          ]
+        }
+      ];
+
+      let activeSessionId = null;
+      const listView = document.getElementById('history-list-view');
+      const detailView = document.getElementById('history-detail-view');
+      const listEl = document.getElementById('history-list');
+      const emptyEl = document.getElementById('history-empty');
+      const countLabel = document.getElementById('history-count-label');
+      const searchInput = document.getElementById('history-search');
+      const detailTitle = document.getElementById('detail-title');
+      const detailMeta = document.getElementById('detail-meta');
+      const detailTranscript = document.getElementById('detail-transcript');
+      const detailBackBtn = document.getElementById('detail-back-btn');
+      const detailDeleteBtn = document.getElementById('detail-delete-btn');
+
+      function renderList(filterText = '') {
+        const q = filterText.trim().toLowerCase();
+        const filtered = sessions.filter(s =>
+          s.title.toLowerCase().includes(q) ||
+          s.date.toLowerCase().includes(q) ||
+          s.turns.some(t => t.text.toLowerCase().includes(q))
+        );
+
+        countLabel.textContent = 'ARCHIVE // ' + String(filtered.length).padStart(2, '0');
+        listEl.innerHTML = '';
+        emptyEl.hidden = filtered.length > 0;
+
+        filtered.forEach(session => {
+          const li = document.createElement('li');
+          li.className = 'hw-row rounded-lg px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm';
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'flex-1 text-left flex flex-col gap-gutter-xs min-w-0 focus-visible:outline-none';
+          openBtn.innerHTML = `
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">${session.title}</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline tabular-nums">${session.date} · ${session.lang}</span>
+          `;
+          openBtn.addEventListener('click', () => openDetail(session.id));
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', 'Delete ' + session.title);
+          delBtn.className = 'w-9 h-9 shrink-0 rounded-full flex items-center justify-center text-on-surface-variant hover:text-error transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error';
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-title-md">delete</span>';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteSession(session.id);
+          });
+
+          li.appendChild(openBtn);
+          li.appendChild(delBtn);
+          listEl.appendChild(li);
+        });
+      }
+
+      function openDetail(id) {
+        const session = sessions.find(s => s.id === id);
+        if (!session) return;
+        activeSessionId = id;
+        detailTitle.textContent = session.title;
+        detailMeta.textContent = session.date + ' · ' + session.lang;
+        detailTranscript.innerHTML = '';
+
+        session.turns.forEach(turn => {
+          const wrap = document.createElement('div');
+          wrap.className = 'flex flex-col gap-gutter-xs';
+          const roleClass = turn.role === 'LIVE AI' ? 'text-primary' : 'text-outline';
+          const textClass = turn.role === 'LIVE AI' ? 'text-on-surface' : 'text-on-surface-variant';
+          wrap.innerHTML = `
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase ${roleClass}">${turn.role}</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md ${textClass} text-pretty">${turn.text}</p>
+          `;
+          detailTranscript.appendChild(wrap);
+        });
+
+        listView.hidden = true;
+        detailView.hidden = false;
+      }
+
+      function deleteSession(id) {
+        const idx = sessions.findIndex(s => s.id === id);
+        if (idx !== -1) {
+          sessions.splice(idx, 1);
+        }
+        if (activeSessionId === id) {
+          activeSessionId = null;
+          detailView.hidden = true;
+          listView.hidden = false;
+        }
+        renderList(searchInput.value);
+      }
+
+      searchInput.addEventListener('input', (e) => renderList(e.target.value));
+      detailBackBtn.addEventListener('click', () => {
+        detailView.hidden = true;
+        listView.hidden = false;
+      });
+      detailDeleteBtn.addEventListener('click', () => {
+        if (activeSessionId) deleteSession(activeSessionId);
+      });
+
+      renderList();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Live AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#BAC8D5',
+        'on-primary': '#18222B',
+        'primary-container': '#3B4853',
+        'on-primary-container': '#E5F2FF',
+        'secondary': '#C2C7CC',
+        'on-secondary': '#23282D',
+        'secondary-container': '#323940',
+        'on-secondary-container': '#DFE3E9',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#171C20',
+        'on-background': '#E4E7EB',
+        'surface': '#1B2126',
+        'surface-dim': '#14191D',
+        'surface-bright': '#363E46',
+        'surface-container-lowest': '#13171B',
+        'surface-container-low': '#1F262C',
+        'surface-container': '#262E35',
+        'surface-container-high': '#2F3840',
+        'surface-container-highest': '#3A444D',
+        'on-surface': '#E8ECEF',
+        'on-surface-variant': '#A7B0B8',
+        'outline': '#8E969E',
+        'outline-variant': '#434C54',
+        'metallic-rim': '#DCE4EC',
+        'shadow': '#0B0E11',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Fragment Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'orb-pulse': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'orb-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'orb-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    body {
+      background: radial-gradient(circle at 20% 10%, #2B333B 0%, #171C20 55%, #12161A 100%);
+    }
+    .hw-panel {
+      background: linear-gradient(155deg, rgba(47, 56, 64, 0.56) 0%, rgba(23, 28, 32, 0.84) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.22);
+      box-shadow:
+        0 24px 48px -12px rgba(11, 14, 17, 0.85),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px);
+    }
+    .hw-btn-3d {
+      background: linear-gradient(145deg, rgba(64, 74, 84, 0.78) 0%, rgba(31, 38, 44, 0.9) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.42);
+      box-shadow:
+        0 10px 24px -4px rgba(11, 14, 17, 0.75),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34),
+        inset 0 -2px 5px rgba(11, 14, 17, 0.55);
+      backdrop-filter: blur(14px);
+    }
+    .hw-btn-3d-subtle {
+      background: linear-gradient(145deg, rgba(47, 56, 64, 0.55) 0%, rgba(25, 31, 36, 0.78) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.24);
+      box-shadow:
+        0 8px 18px -4px rgba(11, 14, 17, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(11, 14, 17, 0.45);
+      backdrop-filter: blur(12px);
+    }
+    .hw-btn-destructive {
+      background: linear-gradient(145deg, rgba(147, 0, 10, 0.42) 0%, rgba(65, 0, 2, 0.75) 100%);
+      border: 1px solid rgba(255, 180, 171, 0.46);
+      box-shadow:
+        0 8px 20px -4px rgba(11, 14, 17, 0.72),
+        inset 0 1px 1px rgba(255, 218, 214, 0.25);
+      backdrop-filter: blur(12px);
+    }
+    .hw-recessed {
+      background: rgba(19, 23, 27, 0.72);
+      border: 1px solid rgba(220, 228, 236, 0.16);
+      box-shadow:
+        inset 0 2px 6px rgba(11, 14, 17, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .hw-toggle-track {
+      background: rgba(19, 23, 27, 0.85);
+      border: 1px solid rgba(220, 228, 236, 0.22);
+      box-shadow: inset 0 2px 5px rgba(11, 14, 17, 0.85);
+    }
+    .hw-toggle-track[aria-checked="true"] {
+      background: rgba(186, 200, 213, 0.28);
+      border-color: rgba(220, 228, 236, 0.55);
+    }
+    .hw-toggle-thumb {
+      background: linear-gradient(145deg, #DFE3E9 0%, #8E969E 100%);
+      box-shadow: 0 2px 6px rgba(11, 14, 17, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body class="min-h-[884px] text-on-background font-body antialiased flex flex-col items-center justify-center p-gutter-sm sm:p-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <main class="hw-panel w-full max-w-md min-h-[884px] sm:min-h-0 rounded-xl p-page-margin sm:p-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="live.html" data-component-id="button-icon-sm" data-component-type="button" data-component-variant="icon" aria-label="Back to Live Assistant" class="hw-btn-3d-subtle w-11 h-11 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Settings</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">SYSTEM // V.02</span>
+          </div>
+        </div>
+
+        <a href="history.html" data-component-id="button-icon-sm" data-component-type="button" data-component-variant="icon" aria-label="Conversation history" class="hw-btn-3d-subtle w-11 h-11 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md">history</span>
+        </a>
+      </header>
+
+      <!-- Language Section -->
+      <section aria-labelledby="sec-lang" class="flex flex-col gap-gutter-md">
+        <span id="sec-lang" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">LANGUAGE</span>
+
+        <div class="hw-recessed rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Primary Language</span>
+            <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Primary language">
+              <button type="button" data-group="lang" class="seg-btn hw-btn-3d py-gutter-sm rounded-full font-headline text-label-lg text-on-surface">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">English</span>
+              </button>
+              <button type="button" data-group="lang" class="seg-btn py-gutter-sm rounded-full font-headline text-label-lg text-on-surface-variant hover:text-on-surface">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">Hindi</span>
+              </button>
+              <button type="button" data-group="lang" class="seg-btn py-gutter-sm rounded-full font-headline text-label-lg text-on-surface-variant hover:text-on-surface">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">Gujarati</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-outline-variant/40 pt-gutter-md">
+            <!-- COMPONENT: toggle-description -->
+            <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full cursor-pointer">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Automatic Language Detection</span>
+                <span data-design-text-token="body-md" id="toggle-desc-lang" class="font-body text-body-md text-on-surface-variant">Switch seamlessly between English, Hindi, and Gujarati.</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-describedby="toggle-desc-lang" class="hw-toggle-switch hw-toggle-track relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="hw-toggle-thumb pointer-events-none block h-5 w-5 rounded-full transition-transform duration-state-change translate-x-5"></span>
+              </button>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Voice Settings Section -->
+      <section aria-labelledby="sec-voice" class="flex flex-col gap-gutter-md">
+        <span id="sec-voice" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline">VOICE SETTINGS</span>
+
+        <div class="hw-recessed rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Voice Profile</span>
+            <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Voice profile">
+              <button type="button" data-group="voice" class="seg-btn hw-btn-3d py-gutter-sm rounded-full font-headline text-label-lg text-on-surface">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">Alloy</span>
+              </button>
+              <button type="button" data-group="voice" class="seg-btn py-gutter-sm rounded-full font-headline text-label-lg text-on-surface-variant hover:text-on-surface">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">Echo</span>
+              </button>
+              <button type="button" data-group="voice" class="seg-btn py-gutter-sm rounded-full font-headline text-label-lg text-on-surface-variant hover:text-on-surface">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">Velvet</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-outline-variant/40 pt-gutter-md flex flex-col gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Speech Speed</span>
+            <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Speech speed">
+              <button type="button" data-group="speed" class="seg-btn py-gutter-sm rounded-full font-label text-label-sm text-outline hover:text-on-surface tabular-nums">
+                <span data-design-text-token="label-sm">0.8×</span>
+              </button>
+              <button type="button" data-group="speed" class="seg-btn hw-btn-3d py-gutter-sm rounded-full font-label text-label-sm text-on-surface tabular-nums">
+                <span data-design-text-token="label-sm">1.0×</span>
+              </button>
+              <button type="button" data-group="speed" class="seg-btn py-gutter-sm rounded-full font-label text-label-sm text-outline hover:text-on-surface tabular-nums">
+                <span data-design-text-token="label-sm">1.2×</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Management Section -->
+      <section aria-labelledby="sec-history" class="flex flex-col gap-gutter-md">
+        <span id="sec-history" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline">HISTORY MANAGEMENT</span>
+
+        <div class="hw-recessed rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full cursor-pointer">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Save Live Transcripts</span>
+              <span data-design-text-token="body-md" id="toggle-desc-save" class="font-body text-body-md text-on-surface-variant">Store voice sessions locally for search and review.</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-describedby="toggle-desc-save" class="hw-toggle-switch hw-toggle-track relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="hw-toggle-thumb pointer-events-none block h-5 w-5 rounded-full transition-transform duration-state-change translate-x-5"></span>
+            </button>
+          </label>
+
+          <div class="border-t border-outline-variant/40 pt-gutter-md">
+            <label data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md w-full cursor-pointer">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Auto-Delete After 30 Days</span>
+                <span data-design-text-token="body-md" id="toggle-desc-retention" class="font-body text-body-md text-on-surface-variant">Automatically purge older transcripts.</span>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-describedby="toggle-desc-retention" class="hw-toggle-switch hw-toggle-track relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="hw-toggle-thumb pointer-events-none block h-5 w-5 rounded-full transition-transform duration-state-change translate-x-0"></span>
+              </button>
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Destructive Action Isolated at Bottom -->
+    <footer class="pt-gutter-sm">
+      <!-- COMPONENT: button-destructive -->
+      <button id="clear-history-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="hw-btn-destructive w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full text-on-error-container font-headline transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_sweep</span>
+        <span id="clear-history-label" data-design-text-token="label-lg">Clear All History</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      // Hardware Toggle Switches
+      document.querySelectorAll('.hw-toggle-switch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isChecked = btn.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          btn.setAttribute('aria-checked', next ? 'true' : 'false');
+          const thumb = btn.querySelector('.hw-toggle-thumb');
+          thumb.classList.toggle('translate-x-5', next);
+          thumb.classList.toggle('translate-x-0', !next);
+        });
+      });
+
+      // Segmented Controls (Language, Voice, Speed)
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const group = btn.dataset.group;
+          document.querySelectorAll('.seg-btn[data-group="' + group + '"]').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('hw-btn-3d', active);
+            b.classList.toggle('text-on-surface', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+            b.classList.toggle('text-outline', !active && group === 'speed');
+          });
+        });
+      });
+
+      // Clear History Feedback
+      const clearBtn = document.getElementById('clear-history-btn');
+      const clearLabel = document.getElementById('clear-history-label');
+      let cleared = false;
+      clearBtn.addEventListener('click', () => {
+        if (!cleared) {
+          cleared = true;
+          clearLabel.textContent = 'History Cleared';
+          clearBtn.classList.add('opacity-60');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

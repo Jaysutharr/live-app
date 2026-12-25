@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Assistant — Live AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#BAC8D5',
+        'on-primary': '#18222B',
+        'primary-container': '#3B4853',
+        'on-primary-container': '#E5F2FF',
+        'secondary': '#C2C7CC',
+        'on-secondary': '#23282D',
+        'secondary-container': '#323940',
+        'on-secondary-container': '#DFE3E9',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#171C20',
+        'on-background': '#E4E7EB',
+        'surface': '#1B2126',
+        'surface-dim': '#14191D',
+        'surface-bright': '#363E46',
+        'surface-container-lowest': '#13171B',
+        'surface-container-low': '#1F262C',
+        'surface-container': '#262E35',
+        'surface-container-high': '#2F3840',
+        'surface-container-highest': '#3A444D',
+        'on-surface': '#E8ECEF',
+        'on-surface-variant': '#A7B0B8',
+        'outline': '#8E969E',
+        'outline-variant': '#434C54',
+        'metallic-rim': '#DCE4EC',
+        'shadow': '#0B0E11',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Fragment Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '1.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'orb-pulse': '2400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'orb-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'orb-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>
+    body {
+      background: radial-gradient(circle at 20% 10%, #2B333B 0%, #171C20 55%, #12161A 100%);
+    }
+    .hw-panel {
+      background: linear-gradient(155deg, rgba(47, 56, 64, 0.56) 0%, rgba(23, 28, 32, 0.84) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.22);
+      box-shadow:
+        0 24px 48px -12px rgba(11, 14, 17, 0.85),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px);
+    }
+    .hw-btn-3d {
+      background: linear-gradient(145deg, rgba(64, 74, 84, 0.78) 0%, rgba(31, 38, 44, 0.9) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.42);
+      box-shadow:
+        0 10px 24px -4px rgba(11, 14, 17, 0.75),
+        0 2px 6px rgba(11, 14, 17, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34),
+        inset 0 -2px 5px rgba(11, 14, 17, 0.55);
+      backdrop-filter: blur(14px);
+    }
+    .hw-btn-3d:hover {
+      border-color: rgba(220, 228, 236, 0.62);
+    }
+    .hw-btn-3d:active {
+      transform: scale(0.96);
+      box-shadow:
+        0 4px 12px -2px rgba(11, 14, 17, 0.8),
+        inset 0 2px 6px rgba(11, 14, 17, 0.7);
+    }
+    .hw-btn-3d-subtle {
+      background: linear-gradient(145deg, rgba(47, 56, 64, 0.55) 0%, rgba(25, 31, 36, 0.78) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.24);
+      box-shadow:
+        0 8px 18px -4px rgba(11, 14, 17, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(11, 14, 17, 0.45);
+      backdrop-filter: blur(12px);
+    }
+    .hw-btn-3d-subtle:active {
+      transform: scale(0.96);
+    }
+    .hw-btn-destructive {
+      background: linear-gradient(145deg, rgba(147, 0, 10, 0.42) 0%, rgba(65, 0, 2, 0.75) 100%);
+      border: 1px solid rgba(255, 180, 171, 0.46);
+      box-shadow:
+        0 8px 20px -4px rgba(11, 14, 17, 0.72),
+        inset 0 1px 1px rgba(255, 218, 214, 0.25);
+      backdrop-filter: blur(12px);
+    }
+    .hw-btn-destructive:active {
+      transform: scale(0.96);
+    }
+    .hw-recessed {
+      background: rgba(19, 23, 27, 0.72);
+      border: 1px solid rgba(220, 228, 236, 0.16);
+      box-shadow:
+        inset 0 2px 6px rgba(11, 14, 17, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* AI Orb Hardware Sphere */
+    .orb-core {
+      background: radial-gradient(circle at 32% 28%, rgba(223, 227, 233, 0.55) 0%, rgba(132, 146, 159, 0.28) 38%, rgba(31, 38, 44, 0.92) 78%, rgba(19, 23, 27, 0.98) 100%);
+      border: 1px solid rgba(220, 228, 236, 0.45);
+      box-shadow:
+        0 20px 50px rgba(11, 14, 17, 0.85),
+        inset 0 2px 8px rgba(255, 255, 255, 0.35),
+        inset 0 -10px 24px rgba(11, 14, 17, 0.8);
+    }
+    .orb-ring {
+      border: 1px solid rgba(220, 228, 236, 0.26);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.15);
+    }
+    @keyframes orbBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes orbSpin {
+      0% { transform: rotate(0deg) scale(1.02); }
+      100% { transform: rotate(360deg) scale(1.02); }
+    }
+    @keyframes orbSpeak {
+      0%, 100% { transform: scale(0.98); opacity: 0.8; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    .orb-state-listening .orb-ring-outer { animation: orbBreathe 2.6s ease-in-out infinite; }
+    .orb-state-thinking .orb-ring-inner { animation: orbSpin 4s linear infinite; border-top-color: rgba(220, 228, 236, 0.75); }
+    .orb-state-speaking .orb-core { animation: orbSpeak 1.1s ease-in-out infinite; }
+    .orb-state-speaking .orb-ring-outer { animation: orbSpeak 1.1s ease-in-out infinite 0.15s; }
+  </style>
+</head>
+<body class="min-h-[884px] text-on-background font-body antialiased flex flex-col items-center justify-center p-gutter-sm sm:p-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <main class="hw-panel w-full max-w-md min-h-[884px] sm:min-h-0 rounded-xl p-page-margin sm:p-gutter-lg flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hw-btn-3d-subtle w-10 h-10 rounded-full flex items-center justify-center" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-on-surface">
+            <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.85"></circle>
+            <circle cx="12" cy="12" r="3.5" fill="currentColor" fill-opacity="0.9"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Live AI</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">LIVE // V.02</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-icon-sm -->
+        <a href="history.html" data-component-id="button-icon-sm" data-component-type="button" data-component-variant="icon" aria-label="Conversation history" class="hw-btn-3d-subtle w-11 h-11 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md">history</span>
+        </a>
+        <a href="settings.html" data-component-id="button-icon-sm" data-component-type="button" data-component-variant="icon" aria-label="Settings" class="hw-btn-3d-subtle w-11 h-11 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md">tune</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Language Selector -->
+    <section aria-label="Language selection" class="flex items-center justify-between gap-gutter-sm">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">LANG</span>
+      <div class="hw-recessed p-gutter-xs rounded-full inline-flex items-center gap-gutter-xs" role="group" aria-label="Assistant language">
+        <button type="button" data-lang="en" class="lang-btn hw-btn-3d px-gutter-md py-gutter-xs rounded-full font-headline text-label-lg text-on-surface transition-transform duration-state-change">
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg">English</span>
+        </button>
+        <button type="button" data-lang="hi" class="lang-btn px-gutter-md py-gutter-xs rounded-full font-headline text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg">Hindi</span>
+        </button>
+        <button type="button" data-lang="gu" class="lang-btn px-gutter-md py-gutter-xs rounded-full font-headline text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg">Gujarati</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Central Animated AI Orb & State Selector -->
+    <section aria-label="AI Live Core" class="flex flex-col items-center justify-center gap-gutter-md py-gutter-sm">
+      <div id="ai-orb-stage" class="orb-state-listening relative w-48 h-48 flex items-center justify-center">
+        <div class="orb-ring orb-ring-outer absolute inset-0 rounded-full"></div>
+        <div class="orb-ring orb-ring-inner absolute inset-4 rounded-full"></div>
+        <div class="orb-core relative w-32 h-32 rounded-full flex items-center justify-center">
+          <div class="w-10 h-10 rounded-full border border-metallic-rim/40 flex items-center justify-center">
+            <span id="orb-icon" class="material-symbols-outlined text-headline-md text-on-surface">graphic_eq</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual State Pills (Listening / Thinking / Speaking) -->
+      <div class="hw-recessed p-gutter-xs rounded-full inline-flex items-center gap-gutter-xs" role="tablist" aria-label="Assistant state">
+        <button type="button" role="tab" aria-selected="true" data-state="listening" class="state-tab hw-btn-3d px-gutter-md py-gutter-xs rounded-full font-label text-label-sm uppercase text-on-surface">
+          <span data-design-text-token="label-sm">Listening</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-state="thinking" class="state-tab px-gutter-md py-gutter-xs rounded-full font-label text-label-sm uppercase text-outline hover:text-on-surface">
+          <span data-design-text-token="label-sm">Thinking</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-state="speaking" class="state-tab px-gutter-md py-gutter-xs rounded-full font-label text-label-sm uppercase text-outline hover:text-on-surface">
+          <span data-design-text-token="label-sm">Speaking</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Camera Preview Area -->
+    <section aria-label="Camera preview" class="hw-recessed rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div id="camera-viewport" class="w-16 h-12 rounded-md bg-surface-container-lowest border border-outline-variant/50 flex items-center justify-center shrink-0 relative overflow-hidden">
+          <span id="camera-preview-icon" class="material-symbols-outlined text-title-md text-outline">videocam_off</span>
+          <span id="camera-reticle" hidden class="absolute inset-1 border border-metallic-rim/40 rounded-sm pointer-events-none"></span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <span id="camera-status-title" data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">Camera Standby</span>
+          <span id="camera-status-sub" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline">OPTIC // OFF</span>
+        </div>
+      </div>
+
+      <button id="camera-toggle-btn" data-component-id="button-icon-sm" data-component-type="button" data-component-variant="icon" type="button" aria-pressed="false" aria-label="Toggle camera" class="hw-btn-3d-subtle w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-transform duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span id="camera-btn-icon" class="material-symbols-outlined text-title-md">videocam_off</span>
+      </button>
+    </section>
+
+    <!-- Live Conversation Transcript -->
+    <section aria-label="Live conversation transcript" class="hw-recessed rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline">LIVE TRANSCRIPT</span>
+        <span id="session-badge" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tabular-nums">ACTIVE · 00:42</span>
+      </div>
+
+      <div id="transcript-feed" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-outline">YOU</span>
+          <p id="transcript-user" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Summarize the architecture notes from this morning.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">LIVE AI</span>
+          <p id="transcript-ai" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Ready. Listening for any follow-up details on the audio pipeline.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Hardware Control Dock -->
+    <footer class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+      <!-- Microphone 3D Circular Button -->
+      <!-- COMPONENT: button-icon -->
+      <button id="mic-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-pressed="true" aria-label="Toggle microphone" class="hw-btn-3d w-14 h-14 shrink-0 inline-flex items-center justify-center rounded-full text-on-surface transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span id="mic-icon" class="material-symbols-outlined text-headline-md">mic</span>
+      </button>
+
+      <!-- Start Live Conversation Pill Button -->
+      <!-- COMPONENT: button-with-icon -->
+      <button id="start-live-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="hw-btn-3d flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded-full text-on-surface font-headline transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span id="start-live-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">graphic_eq</span>
+        <span id="start-live-label" data-design-text-token="label-lg" class="font-headline text-label-lg">Start Live</span>
+      </button>
+
+      <!-- End Conversation Button -->
+      <!-- COMPONENT: button-destructive -->
+      <button id="end-live-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" aria-label="End conversation" class="hw-btn-destructive w-14 h-14 shrink-0 inline-flex items-center justify-center rounded-full text-on-error-container transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+        <span class="material-symbols-outlined text-title-md">call_end</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      const orbStage = document.getElementById('ai-orb-stage');
+      const orbIcon = document.getElementById('orb-icon');
+      const stateTabs = document.querySelectorAll('.state-tab');
+      const langBtns = document.querySelectorAll('.lang-btn');
+      const transcriptUser = document.getElementById('transcript-user');
+      const transcriptAi = document.getElementById('transcript-ai');
+      const sessionBadge = document.getElementById('session-badge');
+
+      const copyByLang = {
+        en: {
+          user: 'Summarize the architecture notes from this morning.',
+          listening: 'Ready. Listening for any follow-up details on the audio pipeline.',
+          thinking: 'Processing acoustic stream and cross-referencing morning notes...',
+          speaking: 'The audio pipeline now routes through a unified low-latency buffer.'
+        },
+        hi: {
+          user: 'सुबह के आर्किटेक्चर नोट्स का सारांश दें।',
+          listening: 'तैयार हूँ। ऑडियो पाइपलाइन के अगले विवरण सुन रहा हूँ।',
+          thinking: 'ऑडियो स्ट्रीम प्रोसेस हो रही है और नोट्स मिलाए जा रहे हैं...',
+          speaking: 'ऑडियो पाइपलाइन अब एक लो-लेटेंसी बफ़र से होकर गुज़रती है।'
+        },
+        gu: {
+          user: 'આજ સવારની આર્કિટેક્ચર નોંધોનો સારાંશ આપો.',
+          listening: 'તૈયાર છું. ઓડિયો પાઇપલાઇનની વધુ વિગતો સાંભળી રહ્યો છું.',
+          thinking: 'ઓડિયો સ્ટ્રીમ પ્રોસેસ થઈ રહી છે અને નોંધો તપાસાઈ રહી છે...',
+          speaking: 'ઓડિયો પાઇપલાઇન હવે એકીકૃત લો-લેટન્સી બફર દ્વારા ચાલે છે.'
+        }
+      };
+
+      let currentLang = 'en';
+      let currentState = 'listening';
+      let isLive = true;
+      let micOn = true;
+      let camOn = false;
+
+      function applyState(state) {
+        currentState = state;
+        orbStage.classList.remove('orb-state-listening', 'orb-state-thinking', 'orb-state-speaking');
+        orbStage.classList.add('orb-state-' + state);
+
+        if (state === 'listening') orbIcon.textContent = 'mic';
+        if (state === 'thinking') orbIcon.textContent = 'autorenew';
+        if (state === 'speaking') orbIcon.textContent = 'graphic_eq';
+
+        stateTabs.forEach(tab => {
+          const active = tab.dataset.state === state;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.className = active
+            ? 'state-tab hw-btn-3d px-gutter-md py-gutter-xs rounded-full font-label text-label-sm uppercase text-on-surface'
+            : 'state-tab px-gutter-md py-gutter-xs rounded-full font-label text-label-sm uppercase text-outline hover:text-on-surface';
+        });
+
+        transcriptUser.textContent = copyByLang[currentLang].user;
+        transcriptAi.textContent = copyByLang[currentLang][state];
+      }
+
+      stateTabs.forEach(tab => {
+        tab.addEventListener('click', () => applyState(tab.dataset.state));
+      });
+
+      langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLang = btn.dataset.lang;
+          langBtns.forEach(b => {
+            const active = b.dataset.lang === currentLang;
+            b.className = active
+              ? 'lang-btn hw-btn-3d px-gutter-md py-gutter-xs rounded-full font-headline text-label-lg text-on-surface transition-transform duration-state-change'
+              : 'lang-btn px-gutter-md py-gutter-xs rounded-full font-headline text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change';
+          });
+          applyState(currentState);
+        });
+      });
+
+      // Camera Toggle
+      const camBtn = document.getElementById('camera-toggle-btn');
+      const camBtnIcon = document.getElementById('camera-btn-icon');
+      const camPreviewIcon = document.getElementById('camera-preview-icon');
+      const camReticle = document.getElementById('camera-reticle');
+      const camTitle = document.getElementById('camera-status-title');
+      const camSub = document.getElementById('camera-status-sub');
+
+      camBtn.addEventListener('click', () => {
+        camOn = !camOn;
+        camBtn.setAttribute('aria-pressed', camOn ? 'true' : 'false');
+        camBtnIcon.textContent = camOn ? 'videocam' : 'videocam_off';
+        camPreviewIcon.textContent = camOn ? 'center_focus_strong' : 'videocam_off';
+        camPreviewIcon.classList.toggle('text-primary', camOn);
+        camPreviewIcon.classList.toggle('text-outline', !camOn);
+        camReticle.hidden = !camOn;
+        camTitle.textContent = camOn ? 'Vision Active' : 'Camera Standby';
+        camSub.textContent = camOn ? 'OPTIC // 1080P LIVE' : 'OPTIC // OFF';
+      });
+
+      // Mic Toggle
+      const micBtn = document.getElementById('mic-btn');
+      const micIcon = document.getElementById('mic-icon');
+      micBtn.addEventListener('click', () => {
+        micOn = !micOn;
+        micBtn.setAttribute('aria-pressed', micOn ? 'true' : 'false');
+        micIcon.textContent = micOn ? 'mic' : 'mic_off';
+        micBtn.classList.toggle('opacity-60', !micOn);
+      });
+
+      // Start / End Live Session
+      const startBtn = document.getElementById('start-live-btn');
+      const startLabel = document.getElementById('start-live-label');
+      const endBtn = document.getElementById('end-live-btn');
+
+      startBtn.addEventListener('click', () => {
+        isLive = true;
+        startLabel.textContent = 'Live Active';
+        sessionBadge.textContent = 'ACTIVE · 00:42';
+        applyState('listening');
+      });
+
+      endBtn.addEventListener('click', () => {
+        isLive = false;
+        startLabel.textContent = 'Start Live';
+        sessionBadge.textContent = 'STANDBY';
+        transcriptAi.textContent = 'Session ended. Tap Start Live to begin a new conversation.';
+      });
+    })();
+  </script>
+
+
+</body></html>
